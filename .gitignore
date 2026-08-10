@@ -1,0 +1,14 @@
+# OS
+.DS_Store
+
+# editor
+*.swp
+.idea/
+.vscode/
+
+# node (markdownlint via npx)
+node_modules/
+
+# agent/tool state (this repo is a skill SOURCE, not a consumer)
+/.claude/
+/.praktik/

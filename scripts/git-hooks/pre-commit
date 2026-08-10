@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Auto-rebuild HANDBOOK.md whenever a skill is part of the commit, and stage it into the same commit —
+# so the human handbook can never go stale. The CI `praktik handbook --check` gate is the backstop for
+# clones that didn't install this hook. Enable once per clone: scripts/install-hooks.sh
+set -euo pipefail
+
+root="$(git rev-parse --show-toplevel)"
+if git diff --cached --name-only | grep -qE '^skills/.+/SKILL\.md$'; then
+  if command -v praktik >/dev/null 2>&1; then
+    (cd "$root" && praktik handbook >/dev/null)
+    git add "$root/HANDBOOK.md"
+  else
+    echo "pre-commit: praktik not on PATH — HANDBOOK.md not regenerated (CI will gate it)" >&2
+  fi
+fi

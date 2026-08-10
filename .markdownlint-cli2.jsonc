@@ -1,0 +1,13 @@
+{
+  // Relaxed markdownlint for skill prose: long descriptions, HTML comments, and inline tables are fine.
+  "config": {
+    "MD013": false, // line length — skill descriptions and tables run long on purpose
+    "MD033": false, // inline HTML — we use <!-- … --> guidance comments and marker blocks
+    "MD041": false, // first line heading — SKILL.md opens with --- YAML frontmatter
+    "MD024": false, // duplicate headings — "Rules"/"Example" recur across skills
+    "MD034": false, // bare URLs
+    "MD040": false  // fenced code language — some blocks are plain text
+  },
+  "globs": ["skills/**/*.md", "README.md"],
+  "ignores": ["node_modules/**"]
+}

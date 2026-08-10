@@ -1,0 +1,9 @@
+{
+  "name": "agent-skills",
+  "description": "praktik coding-convention skills. Claude auto-discovers the skills under ./skills. This path is the optional Claude-marketplace install; on a praktik-managed workstation (praktik -g), do not also enable this plugin (avoid duplicate skills).",
+  "version": "0.1.0",
+  "author": {
+    "name": "praktik",
+    "url": "https://github.com/irasikhin/praktik-skills"
+  }
+}

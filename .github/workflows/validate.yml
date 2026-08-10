@@ -1,0 +1,30 @@
+name: validate
+
+# CI for the praktik-skills repo itself. Lints every SKILL.md frontmatter and gates that HANDBOOK.md is
+# in sync, via the praktik CLI (github.com/irasikhin/praktik); markdownlint is advisory.
+
+on:
+  push:
+    branches: [main]
+  pull_request: {}
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.26"
+      - name: Install praktik
+        run: go install github.com/irasikhin/praktik/cmd/praktik@v0.1.2
+      - name: Validate SKILL.md frontmatter (hard gate)
+        run: praktik validate
+      - name: Handbook in sync (hard gate)
+        run: praktik handbook --check
+      - name: markdownlint (advisory)
+        run: npx --yes markdownlint-cli2 || echo "::warning::markdownlint found issues (advisory)"

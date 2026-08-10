@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "praktik",
+  "description": "Portable coding-convention skills — Java (Micronaut/jOOQ), Go, Rust, Python, plus language-agnostic process conventions.",
+  "owner": {
+    "name": "praktik",
+    "url": "https://github.com/irasikhin/praktik-skills"
+  },
+  "plugins": [
+    {
+      "name": "agent-skills",
+      "description": "praktik coding conventions as Claude skills, composed along axes (lang-/build-/arch-/proc-/flow-/tool-/ci-).",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
